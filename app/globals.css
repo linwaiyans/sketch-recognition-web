@@ -2,7 +2,20 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
+  --foreground-muted: #4a4a4a;
+  --muted: #8a8a8a;
+  --card: #ffffff;
+  --border: #1a1a1a;
+  --accent: #1a1a1a;
+  --track: #ededed;
+  --highlight: #ffd93d;
+  --highlight-soft: #fff3a0;
+  --pop: #ff6b6b;
+  --pop-blue: #4d96ff;
+  --pop-mint: #6bcb77;
+  --shadow-md: 4px 4px 0 #1a1a1a;
+  --shadow-lg: 6px 6px 0 #1a1a1a;
 }
 
 @theme inline {
@@ -10,17 +23,157 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ---------- Starry Night pattern over white ---------- *
+ * Inline SVG tile, 400×400, repeats across the body. Pale blue
+ * swirls and small yellow stars-with-halos echo Van Gogh's sky
+ * but stay subtle so the white doodle cards still pop. */
 body {
-  background: var(--background);
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M60 70 Q 90 50, 120 65 Q 145 90, 130 120 Q 100 130, 80 110 Q 65 90, 80 75 Q 95 75, 100 90' stroke='%23bccae0' stroke-width='2.5' opacity='0.75'/%3E%3Cpath d='M260 150 Q 290 130, 320 145 Q 345 170, 330 200 Q 300 210, 280 190 Q 265 170, 280 155 Q 295 155, 300 170' stroke='%23bccae0' stroke-width='2.5' opacity='0.65'/%3E%3Cpath d='M70 270 Q 100 250, 130 265 Q 155 290, 140 320 Q 110 330, 90 310 Q 75 290, 90 275' stroke='%23bccae0' stroke-width='2.5' opacity='0.7'/%3E%3Cpath d='M180 200 Q 220 195, 250 205 T 320 220' stroke='%23cfdaeb' stroke-width='2' opacity='0.55'/%3E%3Cpath d='M30 350 Q 70 345, 110 355' stroke='%23cfdaeb' stroke-width='2' opacity='0.55'/%3E%3Ccircle cx='180' cy='100' r='3' fill='%23f5d76e' opacity='0.9'/%3E%3Ccircle cx='180' cy='100' r='7' fill='none' stroke='%23f5d76e' stroke-width='1' opacity='0.45'/%3E%3Ccircle cx='340' cy='80' r='3.5' fill='%23f5d76e' opacity='0.9'/%3E%3Ccircle cx='340' cy='80' r='8' fill='none' stroke='%23f5d76e' stroke-width='1' opacity='0.4'/%3E%3Ccircle cx='210' cy='280' r='2.5' fill='%23f5d76e' opacity='0.9'/%3E%3Ccircle cx='210' cy='280' r='6' fill='none' stroke='%23f5d76e' stroke-width='1' opacity='0.45'/%3E%3Ccircle cx='370' cy='240' r='3' fill='%23f5d76e' opacity='0.9'/%3E%3Ccircle cx='370' cy='240' r='7' fill='none' stroke='%23f5d76e' stroke-width='1' opacity='0.4'/%3E%3Ccircle cx='40' cy='180' r='2.5' fill='%23f5d76e' opacity='0.85'/%3E%3Ccircle cx='40' cy='180' r='6' fill='none' stroke='%23f5d76e' stroke-width='1' opacity='0.45'/%3E%3Ccircle cx='280' cy='40' r='1.2' fill='%23a8c0e8' opacity='0.65'/%3E%3Ccircle cx='150' cy='220' r='1.5' fill='%23a8c0e8' opacity='0.65'/%3E%3Ccircle cx='320' cy='350' r='1.2' fill='%23a8c0e8' opacity='0.65'/%3E%3Ccircle cx='50' cy='30' r='1.5' fill='%23a8c0e8' opacity='0.65'/%3E%3Ccircle cx='390' cy='180' r='1.2' fill='%23a8c0e8' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
 }
+
+/* ---------- Doodle / cartoon surfaces ---------- */
+.doodle-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.doodle-card-lg {
+  background: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.doodle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-md);
+  padding: 0.55rem 1.1rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--foreground);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.doodle-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--border);
+}
+
+.doodle-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--border);
+}
+
+.doodle-btn--ghost {
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--border);
+}
+.doodle-btn--ghost:hover {
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+/* ---------- Highlighter marker behind text ---------- */
+.highlight-mark {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.highlight-mark::before {
+  content: "";
+  position: absolute;
+  left: -0.1em;
+  right: -0.1em;
+  bottom: 0.08em;
+  height: 0.45em;
+  background: var(--highlight);
+  z-index: -1;
+  transform: rotate(-1.5deg) skewX(-4deg);
+  border-radius: 0.2em;
+}
+
+/* ---------- Canvas drawing area: cartoon border + paper grain ----------
+ *
+ * The grain is a CSS ::after overlay using an SVG turbulence filter.
+ * It sits OVER the canvas visually but with pointer-events:none, and
+ * never touches the canvas bitmap — so the model still reads pure
+ * (255, 255, 255) for background pixels. The canvas itself stays
+ * solid white internally for correct preprocessing.
+ */
+.canvas-paper-frame {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.canvas-paper-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.7 0 0 0 0 0.55 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+
+/* Slight inner highlight so the paper reads as a sheet, not a flat fill */
+.canvas-paper-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 8px rgba(170, 140, 100, 0.10);
+  z-index: 1;
+}
+
+/* ---------- Custom pencil cursor over the canvas ----------
+ *
+ * 32×32 SVG cursor served from /public/brush-cursor.svg.
+ *   - cartoon pencil: pink eraser → metal ferrule → yellow body →
+ *     tan wooden tapered tip → black graphite point
+ *   - black graphite dot with white halo at (6, 26) is the hotspot —
+ *     exactly where each stroke will start
+ * Falls back to `crosshair` if the browser can't load the SVG.
+ *
+ * (Inline data: URLs work in Firefox but Chromium-based browsers are
+ *  picky about the MIME-type parameter syntax. File URL avoids that.) */
+.brush-cursor {
+  cursor: url("/brush-cursor.svg") 6 26, crosshair;
+}
+
+button { cursor: pointer; font-family: inherit; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px dashed var(--pop);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+html { scroll-behavior: smooth; }

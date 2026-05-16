@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <g stroke="#1a1a1a" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Pink eraser -->
+    <polygon points="22,6 25,3 29,7 26,10" fill="#ff6b6b" stroke-width="1.5"/>
+    <!-- Metal ferrule -->
+    <polygon points="20,8 22,6 26,10 24,12" fill="#bbbbbb" stroke-width="1.5"/>
+    <!-- Yellow body -->
+    <polygon points="10,18 20,8 24,12 14,22" fill="#ffd93d" stroke-width="1.5"/>
+    <!-- Tan wood, tapering to a point -->
+    <polygon points="10,18 14,22 7,25" fill="#d4a574" stroke-width="1.5"/>
+  </g>
+  <!-- Graphite tip: small black dot with white halo, marks the precise hotspot -->
+  <circle cx="6" cy="26" r="2.5" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.3"/>
+</svg>
